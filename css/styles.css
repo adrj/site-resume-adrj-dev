@@ -31,6 +31,7 @@
   --consent-reject-background: #ffffff;
   --consent-reject-foreground: #142b4b;
   --consent-reject-border: #7d8da0;
+  --consent-bar-shadow: 0 -14px 34px rgb(20 43 75 / 22%);
   --profile-shadow: 0 14px 34px rgb(20 43 75 / 9%);
   --card-shadow: 0 8px 24px rgb(20 43 75 / 4%);
   --card-shadow-hover: 0 14px 30px rgb(20 43 75 / 8%);
@@ -86,6 +87,7 @@
   --consent-reject-background: #172d44;
   --consent-reject-foreground: #e5edf6;
   --consent-reject-border: #7793ad;
+  --consent-bar-shadow: 0 -14px 34px rgb(0 0 0 / 52%);
   --profile-shadow: 0 14px 34px rgb(0 0 0 / 28%);
   --card-shadow: 0 8px 24px rgb(0 0 0 / 18%);
   --card-shadow-hover: 0 14px 30px rgb(0 0 0 / 28%);
@@ -1477,7 +1479,7 @@ h3 {
   border-radius: 0;
   color: var(--ink);
   background: var(--paper);
-  box-shadow: var(--floating-shadow);
+  box-shadow: var(--consent-bar-shadow);
 }
 
 .analytics-consent-copy {

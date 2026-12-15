@@ -175,6 +175,7 @@ test("consent notice docks to the viewport footer and has theme-aware button con
   assert.match(notice, /inset-inline:\s*0/);
   assert.match(notice, /bottom:\s*0/);
   assert.match(notice, /border-radius:\s*0/);
+  assert.match(notice, /box-shadow:\s*var\(--consent-bar-shadow\)/);
   assert.match(actions, /gap:\s*8px/);
   assert.match(styles, /\.analytics-consent-accept\s*\{[^}]*background:\s*var\(--consent-accept-background\)/);
   assert.match(styles, /\.analytics-consent-reject\s*\{[^}]*background:\s*var\(--consent-reject-background\)/);
@@ -182,4 +183,5 @@ test("consent notice docks to the viewport footer and has theme-aware button con
   assert.match(darkTheme, /--consent-accept-foreground:\s*#[\da-fA-F]{6}/);
   assert.match(darkTheme, /--consent-reject-background:\s*#[\da-fA-F]{6}/);
   assert.match(darkTheme, /--consent-reject-foreground:\s*#[\da-fA-F]{6}/);
+  assert.match(darkTheme, /--consent-bar-shadow:\s*0\s+-\d+px\s+\d+px/);
 });
