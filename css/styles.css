@@ -55,7 +55,7 @@
   --ink-muted: #b5c5d7;
   --paper: #102238;
   --surface: #172d44;
-  --portrait-surface: #dce7f2;
+  --portrait-surface: #eaf1f8;
   --portrait-border: #a9bfd4;
   --portrait-ink: #142b4b;
   --portrait-muted: #40566d;
@@ -302,7 +302,17 @@ summary:focus-visible {
   color: var(--ink-muted);
   font-size: var(--type-meta);
 }
-.profile-facts a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.profile-facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--social-ink);
+  background: var(--social-surface);
+}
+.profile-facts a { color: var(--social-ink); font-weight: 700; text-decoration: none; }
 .profile-detail-link { display: inline-flex; align-items: center; gap: 8px; }
 .profile-detail-link img,
 .profile-language > img { width: 18px; height: 18px; flex: 0 0 18px; }
@@ -1527,11 +1537,7 @@ h3 {
     box-shadow: var(--menu-shadow);
   }
   .site-header nav[data-open="true"] a { padding: 12px 4px; }
-  .site-header nav[data-open="true"] .theme-control {
-    justify-content: space-between;
-    padding: 12px 4px;
-    border-top: 1px solid var(--border);
-  }
+  .theme-picker { margin-left: auto; }
 
   .hero-composition { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); gap: 16px; }
   .portfolio-content .hero {
@@ -1605,8 +1611,12 @@ h3 {
   }
 
   .site-header {
+    gap: 8px;
     padding-inline: 18px;
   }
+
+  .header-contact { margin-left: auto; }
+  .theme-picker { margin-left: 0; }
 
   .profile-name { font-size: 14px; }
   .profile-portrait figcaption { padding: 8px 2px 0; }

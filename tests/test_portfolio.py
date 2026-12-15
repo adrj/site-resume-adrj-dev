@@ -130,6 +130,16 @@ class PortfolioRequirementsTest(unittest.TestCase):
         self.assertIn(':root[data-theme="dark"]', self.css)
         self.assertIn('color-scheme: dark;', self.css)
 
+    def test_profile_options_match_social_surfaces_and_theme_button_is_at_header_edge(self):
+        theme_picker = self.html.index('id="theme-picker"')
+        contact = self.html.index('class="header-contact"')
+        self.assertGreater(theme_picker, contact)
+        self.assertRegex(
+            self.css,
+            r"\.profile-facts li\s*\{[^}]*background:\s*var\(--social-surface\)",
+        )
+        self.assertIn("--portrait-surface: #eaf1f8;", self.css)
+
     def test_back_to_top_control_is_right_aligned_and_appears_after_hero(self):
         self.assertRegex(
             self.html,

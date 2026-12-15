@@ -126,8 +126,9 @@ Falhas: menu não pode abrir ou fechar por falha de interação → manter botã
 
 - **Status:** implementado em HTML/CSS/JavaScript vanilla.
 - O cabeçalho usa um controle nativo `<details>/<summary>` com ícone do modo atual e opções `Automatic`, `Light` e `Dark`; cada opção tem rótulo textual, estado `aria-pressed` e ícone. A escolha fecha o painel e devolve o foco ao acionador; Escape fecha e também devolve o foco.
-- No tema escuro, o polaroid e os cartões dos links sociais usam superfícies azul-claras, com texto/ícones navy, preservando contraste.
-- Testes executados: 61 testes Python; 4 testes Node (preferência automática e mudanças do sistema, persistência, fallback de armazenamento, contrastes); verificação de sintaxe JS e `git diff --check`.
-- Verificação em navegador: seleção e atualização do tema refletidas no acionador; painel acessível na árvore de acessibilidade; sem overflow horizontal em 320 px e 801 px.
+- No tema escuro, o polaroid usa superfície azul-clara; os links sociais e todas as opções da coluna de perfil compartilham uma superfície clara com texto navy. Os ícones sociais existentes foram mantidos.
+- O ícone do tema fica no limite direito do cabeçalho, depois de “Get in touch”.
+- Testes executados: 62 testes Python; 4 testes Node (preferência automática e mudanças do sistema, persistência, fallback de armazenamento, contrastes); verificação de sintaxe JS e `git diff --check`.
+- Verificação em navegador: seleção e atualização do tema refletidas no acionador; painel acessível na árvore de acessibilidade; sem overflow horizontal entre 320 px e 1440 px; botão de tema no canto direito após “Get in touch” e opção do menu disponível quando a navegação móvel abre.
 - Contraste dos tokens de controle medido: borda `#7d8da0` sobre papel branco 3,39:1; borda `#657f99` sobre papel escuro `#102238` 3,86:1. As combinações de texto incluídas no teste atendem 4,5:1; foco e bordas são verificados contra papel e superfície no teste automatizado.
 - Revisão visual por captura de imagem não foi concluída; a ferramenta de análise visual estava indisponível. Recomendável revisão humana final.
