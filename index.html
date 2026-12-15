@@ -23,6 +23,7 @@
     <script src="js/profile-transition.js" defer></script>
     <script src="js/technology-carousel.js" defer></script>
     <script src="js/back-to-top.js" defer></script>
+    <script src="js/analytics-consent.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -553,6 +554,18 @@
       </div>
     </main>
 
+    <section class="analytics-consent" id="analytics-consent" hidden aria-labelledby="analytics-consent-title">
+      <div class="analytics-consent-copy">
+        <h2 id="analytics-consent-title">Privacy choices</h2>
+        <p>With your permission, this site uses Google Analytics to understand how visitors use this portfolio. Analytics stays off unless you accept. You can change your choice anytime in Privacy settings.</p>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>
+      </div>
+      <div class="analytics-consent-actions" aria-label="Analytics consent options">
+        <button class="button button-outline" id="analytics-consent-accept" type="button">Accept analytics</button>
+        <button class="button button-outline" id="analytics-consent-reject" type="button">Reject analytics</button>
+      </div>
+    </section>
+
     <a class="back-to-top" href="#top" hidden aria-label="Back to top">
       <span class="back-to-top-icon" aria-hidden="true">↑</span>
       <span>Back to top</span>
@@ -560,7 +573,7 @@
 
     <footer class="site-footer section-wrap">
       <p>© <span id="year">2026</span> Adalto dos Reis Junior</p>
-      <p>Built with HTML and CSS · <a href="https://github.com/adrj" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></p>
+      <p>Built with HTML and CSS · <a href="https://github.com/adrj" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a> · <button class="privacy-settings-open" id="privacy-settings-open" type="button">Privacy settings</button></p>
     </footer>
   </body>
 </html>

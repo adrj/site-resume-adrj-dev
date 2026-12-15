@@ -48,10 +48,12 @@ Execute a partir da raiz do projeto.
 # 1. Testes Python
 python3 -m unittest discover -s tests
 
-# 2. Sintaxe dos scripts JavaScript
+# 2. Sintaxe e testes dos scripts JavaScript
+node --check js/analytics-consent.js
 node --check js/back-to-top.js
 node --check js/profile-transition.js
 node --check js/technology-carousel.js
+node --test tests/test_analytics_consent.js tests/test_theme.js
 
 # 3. Empacotamento do conteúdo público
 bash scripts/package-pages.sh _site

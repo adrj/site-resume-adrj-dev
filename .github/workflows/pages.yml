@@ -41,7 +41,8 @@ jobs:
           node --check js/profile-transition.js
           node --check js/technology-carousel.js
           node --check js/theme.js
-          node --test tests/test_theme.js
+          node --check js/analytics-consent.js
+          node --test tests/test_theme.js tests/test_analytics_consent.js
 
       - name: Prepare public artifact
         run: bash scripts/package-pages.sh _site
