@@ -12,6 +12,10 @@ const html = fs.readFileSync(
   path.join(__dirname, "../index.html"),
   "utf8",
 );
+const styles = fs.readFileSync(
+  path.join(__dirname, "../css/styles.css"),
+  "utf8",
+);
 
 function createElement(id) {
   return {
@@ -160,4 +164,22 @@ test("page exposes the consent controls and a way to revisit privacy settings", 
   assert.match(html, /id="analytics-consent-accept"/);
   assert.match(html, /id="analytics-consent-reject"/);
   assert.match(html, /id="privacy-settings-open"/);
+});
+
+test("consent notice docks to the viewport footer and has theme-aware button contrast", () => {
+  const consentStyles = styles.slice(styles.indexOf(".analytics-consent[hidden]"));
+  const notice = consentStyles.match(/\.analytics-consent\s*\{([^}]+)\}/)?.[1] ?? "";
+  const actions = consentStyles.match(/\.analytics-consent-actions\s*\{([^}]+)\}/)?.[1] ?? "";
+  const darkTheme = styles.match(/:root\[data-theme="dark"\]\s*\{([^}]+)\}/)?.[1] ?? "";
+
+  assert.match(notice, /inset-inline:\s*0/);
+  assert.match(notice, /bottom:\s*0/);
+  assert.match(notice, /border-radius:\s*0/);
+  assert.match(actions, /gap:\s*8px/);
+  assert.match(styles, /\.analytics-consent-accept\s*\{[^}]*background:\s*var\(--consent-accept-background\)/);
+  assert.match(styles, /\.analytics-consent-reject\s*\{[^}]*background:\s*var\(--consent-reject-background\)/);
+  assert.match(darkTheme, /--consent-accept-background:\s*#[\da-fA-F]{6}/);
+  assert.match(darkTheme, /--consent-accept-foreground:\s*#[\da-fA-F]{6}/);
+  assert.match(darkTheme, /--consent-reject-background:\s*#[\da-fA-F]{6}/);
+  assert.match(darkTheme, /--consent-reject-foreground:\s*#[\da-fA-F]{6}/);
 });
