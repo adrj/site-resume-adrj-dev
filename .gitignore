@@ -1,0 +1,19 @@
+# Python test artifacts
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+_site/
+tmp/
