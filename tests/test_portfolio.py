@@ -113,6 +113,23 @@ class PortfolioRequirementsTest(unittest.TestCase):
             self.assertIn(technology, self.html)
         self.assertEqual("".join(self.parser.h1_text).strip(), ROLE_TITLE)
 
+    def test_theme_picker_is_icon_only_and_available_before_stylesheet(self):
+        trigger = self.html.index('id="theme-picker"')
+        stylesheet = self.html.index('href="css/styles.css"')
+        theme_script = self.html.index('src="js/theme.js"')
+        self.assertLess(theme_script, stylesheet)
+        picker = self.html[trigger:trigger + 1600]
+        self.assertIn('<summary class="theme-picker-trigger"', picker)
+        self.assertIn('aria-label="Theme: Automatic"', picker)
+        self.assertIn('data-theme-choice="auto"', picker)
+        self.assertIn('data-theme-choice="light"', picker)
+        self.assertIn('data-theme-choice="dark"', picker)
+        self.assertIn(">Automatic</span>", picker)
+        self.assertIn(">Light</span>", picker)
+        self.assertIn(">Dark</span>", picker)
+        self.assertIn(':root[data-theme="dark"]', self.css)
+        self.assertIn('color-scheme: dark;', self.css)
+
     def test_back_to_top_control_is_right_aligned_and_appears_after_hero(self):
         self.assertRegex(
             self.html,
@@ -494,7 +511,8 @@ class PortfolioRequirementsTest(unittest.TestCase):
             "assets/certificates/full/e02-elastic-stack-4linux-40h.png",
         }
         self.assertEqual({image.get("src") for image in recent_thumbnails}, expected_assets)
-        recent_courses = self.html.split("<details", 1)[0]
+        credentials = self.html.split('id="credentials"', 1)[1]
+        recent_courses = credentials.split('<details class="older-credentials"', 1)[0]
         cards = recent_courses.split('class="course-card"')[1:]
         self.assertEqual(len(cards), 6)
         for card in cards:
@@ -507,7 +525,9 @@ class PortfolioRequirementsTest(unittest.TestCase):
         self.assertIn("Corporate Blockchains — Hyperledger Fabric", cards[2])
         self.assertIn("Elastic Stack", cards[5])
         self.assertNotIn("Alura", recent_courses)
-        older_courses = self.html.split("<details", 1)[1].split("</details>", 1)[0]
+        older_courses = self.html.split(
+            '<details class="older-credentials"', 1
+        )[1].split("</details>", 1)[0]
         self.assertIn("Tailwind CSS: Styling Pages with Utility Classes", older_courses)
         self.assertIn("HTML and CSS: Development Environments, File Structure, and Tags", older_courses)
 

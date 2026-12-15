@@ -29,6 +29,7 @@ class GitHubPagesBuildTest(unittest.TestCase):
             ("assets/profile", "portrait.jpg", "public image"),
             ("css", "styles.css", "body {}"),
             ("js", "app.js", "void 0;"),
+            ("js", "theme.js", "applyTheme();"),
             ("tests", "test_private.py", "private test"),
             ("docs", "notes.md", "private notes"),
         ):
@@ -64,6 +65,7 @@ class GitHubPagesBuildTest(unittest.TestCase):
                 "assets/profile/portrait.jpg",
                 "css/styles.css",
                 "js/app.js",
+                "js/theme.js",
             },
         )
         self.assertEqual((self.output / "CNAME").read_text().strip(), CUSTOM_DOMAIN)
@@ -90,6 +92,8 @@ class GitHubPagesBuildTest(unittest.TestCase):
             "branches: [main]",
             "python -m unittest discover -s tests",
             "node --check js/profile-transition.js",
+            "node --check js/theme.js",
+            "node --test tests/test_theme.js",
             "pages: write",
             "id-token: write",
             "actions/configure-pages@v5",

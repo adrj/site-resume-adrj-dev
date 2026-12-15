@@ -40,6 +40,8 @@ jobs:
           node --check js/back-to-top.js
           node --check js/profile-transition.js
           node --check js/technology-carousel.js
+          node --check js/theme.js
+          node --test tests/test_theme.js
 
       - name: Prepare public artifact
         run: bash scripts/package-pages.sh _site
