@@ -134,11 +134,29 @@ class PortfolioRequirementsTest(unittest.TestCase):
         theme_picker = self.html.index('id="theme-picker"')
         contact = self.html.index('class="header-contact"')
         self.assertGreater(theme_picker, contact)
+        actions = self.html.split('class="header-actions"', 1)[1].split("</div>", 1)[0]
+        self.assertIn('class="header-contact"', actions)
+        self.assertIn('id="theme-picker"', actions)
+        self.assertRegex(
+            self.css,
+            r"\.header-actions\s*\{[^}]*display:\s*flex;[^}]*gap:\s*12px",
+        )
         self.assertRegex(
             self.css,
             r"\.profile-facts li\s*\{[^}]*background:\s*var\(--social-surface\)",
         )
         self.assertIn("--portrait-surface: #eaf1f8;", self.css)
+
+    def test_shiny_technology_tags_use_local_cc0_icon(self):
+        shiny_tags = re.findall(
+            r'<li><img class="project-tech-icon" '
+            r'src="(assets/icons/technology/shiny[^"]*\.svg)" '
+            r'alt="" aria-hidden="true" width="16" height="16"><span>Shiny</span></li>',
+            self.html,
+        )
+        self.assertEqual(len(shiny_tags), 2)
+        for relative_path in shiny_tags:
+            self.assertTrue((SITE_DIR / relative_path).is_file(), relative_path)
 
     def test_back_to_top_control_is_right_aligned_and_appears_after_hero(self):
         self.assertRegex(

@@ -241,3 +241,24 @@ test("light and dark palette tokens meet text and control contrast thresholds", 
     }
   }
 });
+
+test("technology icons get a pale tile only in dark mode", () => {
+  const darkRule = styles.match(
+    /:root\[data-theme="dark"\]\s+\.technology-icon\s*\{([^}]+)\}/,
+  );
+
+  assert.ok(darkRule, "Dark theme needs a technology icon tile rule");
+  assert.match(darkRule[1], /background:\s*#eaf1f8/i);
+  assert.match(darkRule[1], /padding:\s*3px/);
+  assert.match(darkRule[1], /border-radius:\s*5px/);
+  assert.match(darkRule[1], /box-sizing:\s*border-box/);
+
+  const projectBadgeRule = styles.match(
+    /:root\[data-theme="dark"\]\s+\.project-tech-icon\s*\{([^}]+)\}/,
+  );
+  assert.ok(projectBadgeRule, "Dark project badges need the same pale icon tile");
+  assert.match(projectBadgeRule[1], /background:\s*#eaf1f8/i);
+  assert.match(projectBadgeRule[1], /padding:\s*2px/);
+  assert.match(projectBadgeRule[1], /border-radius:\s*4px/);
+  assert.match(projectBadgeRule[1], /box-sizing:\s*border-box/);
+});

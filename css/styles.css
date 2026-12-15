@@ -151,6 +151,12 @@ summary:focus-visible {
   backdrop-filter: blur(12px);
 }
 .mobile-menu-toggle { display: none; }
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
 
 /* Portfolio shell and profile card */
 .portfolio-layout {
@@ -985,6 +991,12 @@ h3 {
   flex: 0 0 16px;
   object-fit: contain;
 }
+:root[data-theme="dark"] .project-tech-icon {
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: 4px;
+  background: #eaf1f8;
+}
 .project-card > p:not(.role-type),
 .project-summary p { color: var(--ink-muted); font-size: var(--type-body); line-height: 28px; }
 .project-card-action { display: inline-block; margin-top: 18px; color: var(--accent); font-size: var(--type-button); font-weight: 700; line-height: 16px; }
@@ -1157,6 +1169,12 @@ h3 {
   height: 24px;
   flex: 0 0 24px;
   object-fit: contain;
+}
+:root[data-theme="dark"] .technology-icon {
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 5px;
+  background: #eaf1f8;
 }
 .technology-name { min-width: 0; overflow-wrap: anywhere; }
 .technology-controls {
@@ -1615,7 +1633,6 @@ h3 {
     padding-inline: 18px;
   }
 
-  .header-contact { margin-left: auto; }
   .theme-picker { margin-left: 0; }
 
   .profile-name { font-size: 14px; }
