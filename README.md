@@ -2,7 +2,7 @@
 
 Site estático de currículo e portfólio, publicado com GitHub Pages. O repositório previsto é `site-resume-adrj-dev`, com branch principal `main`.
 
-> **Estado atual:** repositório público criado em `https://github.com/adrj/site-resume-adrj-dev`. O primeiro push/deploy ainda está pendente. O DNS foi configurado pelo proprietário, mas a resolução/validação ainda precisa ser confirmada; não se afirma que o site esteja online.
+> **Estado atual:** repositório público em `https://github.com/adrj/site-resume-adrj-dev`. O deploy do commit `3a2bfb6` concluiu com sucesso na execução [49454346727](https://github.com/adrj/site-resume-adrj-dev/actions/runs/49454346727). `https://adrj-dev.astrobit.me` respondeu HTTP 200. Ative **Enforce HTTPS** em *Settings > Pages* quando estiver disponível; a API ainda reporta HTTPS enforced como desativado.
 
 ## Pré-requisitos
 
@@ -66,11 +66,10 @@ Se o empacotamento falhar com `Refusing to overwrite`, escolha outro diretório 
 
 Estes passos ainda não foram feitos. Execute-os somente quando o repositório existir no GitHub.
 
-1. **Ativar GitHub Pages por Actions.** Em *Settings > Pages > Build and deployment > Source*, selecione **GitHub Actions**.
-2. **Definir o domínio no GitHub.** Em *Settings > Pages > Custom domain*, informe `adrj-dev.astrobit.me` e salve. O arquivo `CNAME` no artefato não substitui essa configuração quando se usa um workflow personalizado.
-3. **Configurar o DNS.** Na zona DNS `astrobit.me`, crie um registro CNAME com nome/host `adrj-dev` apontando para `adrj.github.io`. Isso corresponde ao domínio `adrj-dev.astrobit.me` gravado no arquivo `CNAME`.
-4. **Aguardar a propagação do DNS.** Pode levar até 24 horas. Confirme em *Settings > Pages* que o domínio foi validado.
-5. **Ativar Enforce HTTPS.** Em *Settings > Pages*, marque **Enforce HTTPS** quando a opção estiver disponível, após a emissão do certificado.
+1. **Pages está ativo com GitHub Actions.** A origem foi configurada em *Settings > Pages > Build and deployment > Source*.
+2. **Domínio personalizado:** `adrj-dev.astrobit.me` está configurado no Pages e no `CNAME` do artifact.
+3. **DNS:** CNAME `adrj-dev` na zona `astrobit.me` aponta para `adrj.github.io`; o domínio respondeu HTTP 200 na última verificação.
+4. **Ativar Enforce HTTPS.** Em *Settings > Pages*, marque **Enforce HTTPS** após a emissão do certificado; a configuração ainda não estava ativada na última consulta.
 
 ## Próximos passos
 
