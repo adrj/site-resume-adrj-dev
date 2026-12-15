@@ -441,9 +441,9 @@ class PortfolioRequirementsTest(unittest.TestCase):
     def test_resume_link_uses_concise_label_and_approved_local_pdf(self):
         self.assertRegex(
             self.html,
-            r'<a\b[^>]*href="assets/documents/Adalto-dos-Reis-Junior-Resume\.pdf"[^>]*download\b[^>]*>[\s\S]*?Resume</span></a>',
+            r'<a\b[^>]*href="assets/documents/Adalto-dos-Reis-Junior-Java-Backend-Engineer\.pdf"[^>]*download\b[^>]*>[\s\S]*?Resume</span></a>',
         )
-        self.assertTrue((SITE_DIR / "assets/documents/Adalto-dos-Reis-Junior-Resume.pdf").is_file())
+        self.assertTrue((SITE_DIR / "assets/documents/Adalto-dos-Reis-Junior-Java-Backend-Engineer.pdf").is_file())
 
     def test_hero_actions_are_centered_and_use_direct_experience_copy(self):
         self.assertRegex(self.css, r"\.hero-actions\s*\{[^}]*justify-content:\s*center")
@@ -1108,7 +1108,7 @@ class PortfolioRequirementsTest(unittest.TestCase):
         self.assertIn("<h2 id=\"contact-title\">Let’s build software that solves real problems.</h2>", self.html)
         self.assertIn('href="#main"', self.html)
         self.assertFalse(self.parser.pdf_placeholder)
-        self.assertIn("assets/documents/Adalto-dos-Reis-Junior-Resume.pdf", self.html)
+        self.assertIn("assets/documents/Adalto-dos-Reis-Junior-Java-Backend-Engineer.pdf", self.html)
         self.assertIn("@media", self.css)
         self.assertIn("prefers-reduced-motion", self.css)
 
