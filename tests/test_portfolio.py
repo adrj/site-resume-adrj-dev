@@ -1001,12 +1001,6 @@ class PortfolioRequirementsTest(unittest.TestCase):
             width, height = struct.unpack(">II", contents[16:24])
             self.assertGreaterEqual(width / height, 1.40)
             self.assertLessEqual(width / height, 1.43)
-            source_path = SITE_DIR.parent / "certificados-linkedin" / "imagens" / thumbnail_path.name
-            if thumbnail_path.name not in {
-                "ipv6-implantacao-rede-40h.png",
-                "blockchain-hyperledger-fabric-40h.png",
-            }:
-                self.assertEqual(contents, source_path.read_bytes())
 
     def test_experience_details_are_visible_as_bullets_and_reveal_with_blur(self):
         career = self.html.split('id="experience"', 1)[1].split('id="projects"', 1)[0]

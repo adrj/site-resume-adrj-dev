@@ -14,7 +14,9 @@ CUSTOM_DOMAIN = "adrj-dev.astrobit.me"
 
 class GitHubPagesBuildTest(unittest.TestCase):
     def setUp(self):
-        self.temp_root = Path(tempfile.mkdtemp(dir=WORKSPACE_ROOT / "tmp"))
+        workspace_tmp = WORKSPACE_ROOT / "tmp"
+        workspace_tmp.mkdir(parents=True, exist_ok=True)
+        self.temp_root = Path(tempfile.mkdtemp(dir=workspace_tmp))
         self.project = self.temp_root / "fixture"
         self.project.mkdir()
         (self.project / "scripts").mkdir()
